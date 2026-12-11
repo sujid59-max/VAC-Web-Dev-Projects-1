@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Functionality Testing</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid gray;
+            padding: 10px;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Data Management</h1>
+
+    <input type="text" id="name" placeholder="Enter Student Name">
+    <input type="text" id="roll" placeholder="Enter Roll Number">
+
+    <br>
+
+    <button onclick="addStudent()">Add Student</button>
+    <button onclick="fetchStudents()">Fetch Data</button>
+
+    <hr>
+
+    <input type="text" id="search" placeholder="Search by Name or Roll Number">
+    <button onclick="searchStudent()">Search</button>
+    <button onclick="displayStudents()">Show All</button>
+
+    <h3>Student Details</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll Number</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable"></tbody>
+    </table>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+
+    // Fetch stored data from Local Storage
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    // Store data
+    function storeData() {
+        localStorage.setItem("students", JSON.stringify(students));
+    }
+
+    // Add student
+    function addStudent() {
+        let name = document.getElementById("name").value.trim();
+        let roll = document.getElementById("roll").value.trim();
+
+        if (name === "" || roll === "") {
+            alert("Please enter all details");
+            return;
+        }
+
+        let exists = students.some(s => s.roll === roll);
+
+        if (exists) {
+            alert("Roll number already exists");
+            return;
+        }
+
+        students.push({ name, roll });
+
+        storeData();
+        displayStudents();
+
+        document.getElementById("name").value = "";
+        document.getElementById("roll").value = "";
+
+        document.getElementById("message").innerText =
+            "Student added successfully!";
+    }
+
+    // Display students
+    function displayStudents() {
+        let table = document.getElementById("studentTable");
+        table.innerHTML = "";
+
+        students.forEach((s, index) => {
+            let row = table.insertRow();
+
+            row.insertCell(0).innerText = s.name;
+            row.insertCell(1).innerText = s.roll;
+
+            let btn = document.createElement("button");
+            btn.innerText = "Delete";
+            btn.onclick = () => deleteStudent(index);
+
+            row.insertCell(2).appendChild(btn);
+        });
+    }
+
+    // Search student
+    function searchStudent() {
+        let value = document.getElementById("search").value
+            .trim().toLowerCase();
+
+        let result = students.filter(s =>
+            s.name.toLowerCase().includes(value) ||
+            s.roll.toLowerCase().includes(value)
+        );
+
+        let table = document.getElementById("studentTable");
+        table.innerHTML = "";
+
+        result.forEach(s => {
+            let row = table.insertRow();
+            row.insertCell(0).innerText = s.name;
+            row.insertCell(1).innerText = s.roll;
+            row.insertCell(2).innerText = "Found";
+        });
+
+        document.getElementById("message").innerText =
+            result.length + " student(s) found";
+    }
+
+    // Delete student
+    function deleteStudent(index) {
+        students.splice(index, 1);
+
+        storeData();
+        displayStudents();
+
+        document.getElementById("message").innerText =
+            "Student deleted successfully!";
+    }
+
+    // Fetch stored data
+    function fetchStudents() {
+        students = JSON.parse(localStorage.getItem("students")) || [];
+
+        displayStudents();
+
+        document.getElementById("message").innerText =
+            "Data fetched successfully!";
+    }
+
+    // Display saved data when page loads
+    displayStudents();
+
+</script>
+
+</body>
+</html>

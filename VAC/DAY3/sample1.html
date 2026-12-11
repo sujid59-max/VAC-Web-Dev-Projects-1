@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Concepts Demo</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #output {
+            background: #e0f2fe;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>JavaScript Concepts Demonstration</h1>
+
+    <p>Click the button to understand JavaScript concepts.</p>
+
+    <button onclick="showConcepts()">Show Concepts</button>
+
+    <button onclick="addNumber()">Add Number</button>
+
+    <div id="output">
+        Output will be displayed here.
+    </div>
+
+</div>
+
+<script>
+
+    // 1. Variables
+    let name = "Guru";
+    const course = "CSBS";
+
+    // 2. Array
+    let marks = [80, 90, 85];
+
+    // 3. Object
+    let student = {
+        name: "Guru",
+        department: "CSBS",
+        year: 2
+    };
+
+    // 4. Arrow Function
+    const showConcepts = () => {
+
+        let result = "";
+
+        // 5. Conditional Statement
+        if (marks[0] >= 50) {
+            result += "<p>Result: Pass</p>";
+        } else {
+            result += "<p>Result: Fail</p>";
+        }
+
+        // 6. Loop
+        result += "<p>Student Marks:</p>";
+
+        marks.forEach((mark) => {
+            result += mark + "<br>";
+        });
+
+        // 7. Object Properties
+        result += "<p>Name: " + student.name + "</p>";
+        result += "<p>Department: " + student.department + "</p>";
+
+        // 8. Template Literal
+        result += `<p>Course: ${course}</p>`;
+
+        // 9. DOM Manipulation
+        document.getElementById("output").innerHTML = result;
+    };
+
+    // 10. Event Handling and Array push()
+    const addNumber = () => {
+
+        marks.push(95);
+
+        document.getElementById("output").innerHTML =
+            "New mark added successfully!<br>Marks: " + marks.join(", ");
+    };
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(120deg, #dbeafe, #ede9fe);
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 800px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        h1 {
+            color: #312e81;
+        }
+
+        input {
+            padding: 12px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #4f46e5;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        th {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎓 Student Management System</h1>
+    <p>Manage Student Records Easily</p>
+
+    <input type="text" id="name" placeholder="Student Name">
+
+    <input type="number" id="roll" placeholder="Roll Number">
+
+    <input type="text" id="dept" placeholder="Department">
+
+    <br><br>
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <h2>Student Details</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentList"></tbody>
+    </table>
+
+</div>
+
+<script>
+
+    // Variables and Array
+    let students = [];
+
+    // Arrow Function
+    const addStudent = () => {
+
+        let name = document.getElementById("name").value.trim();
+        let roll = document.getElementById("roll").value.trim();
+        let dept = document.getElementById("dept").value.trim();
+
+        // Conditional Statement
+        if (name === "" || roll === "" || dept === "") {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        if (Number(roll) <= 0 || students.some(s => s.roll === roll)) {
+            alert("Enter a valid and unique roll number!");
+            return;
+        }
+
+        // Object and push()
+        students.push({ name, roll, dept });
+
+        displayStudents();
+
+        // Clear Inputs
+        document.getElementById("name").value = "";
+        document.getElementById("roll").value = "";
+        document.getElementById("dept").value = "";
+    };
+
+    // Display Students
+    const displayStudents = () => {
+
+        const list = document.getElementById("studentList");
+
+        list.innerHTML = "";
+
+        // forEach Loop and Template Literals
+        students.forEach((student, index) => {
+
+            list.innerHTML += `
+                <tr>
+                    <td>${student.roll}</td>
+                    <td>${student.name}</td>
+                    <td>${student.dept}</td>
+                    <td>
+                        <button class="delete"
+                        onclick="deleteStudent(${index})">
+                        Delete
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+    };
+
+    // Delete Student using splice()
+    const deleteStudent = (index) => {
+
+        students.splice(index, 1);
+
+        displayStudents();
+
+    };
+
+</script>
+
+</body>
+</html>
